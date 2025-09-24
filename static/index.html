@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrakr</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="auth-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close-btn" id="modal-close">&times;</button>
+            
+            <div id="login-form">
+                <div class="modal-header">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <h3>Welcome Back</h3>
+                </div>
+                <div class="input-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" placeholder="Enter your username">
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password">
+                </div>
+                <button id="login-btn" class="btn primary">Login</button>
+                <div class="modal-footer">
+                    <span>Don't have an account?</span>
+                    <button id="show-signup" class="switch-link">Sign Up</button>
+                </div>
+            </div>
+
+            <div id="signup-form" style="display: none;">
+                <div class="modal-header">
+                    <i class="fas fa-user-plus"></i>
+                    <h3>Create Account</h3>
+                </div>
+                <div class="input-group">
+                    <label for="signup-username">Username</label>
+                    <input type="text" id="signup-username" placeholder="Choose a username">
+                </div>
+                 <div class="input-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Choose a password">
+                </div>
+                <button id="signup-btn" class="btn primary">Create Account</button>
+                <div class="modal-footer">
+                    <span>Already have an account?</span>
+                    <button id="show-login" class="switch-link">Login</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-heart-pulse"></i>
+                <h1>FitTrakr</h1>
+            </div>
+            <div class="header-controls">
+                <div id="user-info" style="display: none;">
+                    Welcome, <span id="username-display"></span>!
+                    <button id="logout-btn" class="btn secondary small">Logout</button>
+                </div>
+                <button id="auth-open-btn" class="btn primary">Login / Sign Up</button>
+                <div class="theme-switcher">
+                    <i class="fas fa-sun"></i>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                    <i class="fas fa-moon"></i>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="blur-content">
+            <section class="card full-width" id="vitals-section">
+                <div class="card-header">
+                    <i class="fas fa-user-circle"></i>
+                    <h2>Body Metrics</h2>
+                </div>
+                <div class="card-body">
+                    <div class="grid-4-col">
+                        <div class="input-group">
+                            <label for="age"><i class="fas fa-birthday-cake"></i> Age</label>
+                            <input type="number" id="age" placeholder="25" min="15" max="100">
+                        </div>
+                        <div class="input-group">
+                            <label for="height"><i class="fas fa-ruler-vertical"></i> Height (cm)</label>
+                            <input type="number" id="height" placeholder="170" min="100" max="250">
+                        </div>
+                        <div class="input-group">
+                            <label for="weight"><i class="fas fa-weight-hanging"></i> Weight (kg)</label>
+                            <input type="number" id="weight" placeholder="70" min="30" max="200">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fas fa-venus-mars"></i> Gender</label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="gender" value="male" checked>
+                                    <span class="radio-btn"></span> Male
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="gender" value="female">
+                                    <span class="radio-btn"></span> Female
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card" id="bmi-section">
+                <div class="card-header">
+                    <i class="fas fa-weight"></i>
+                    <h2>BMI Calculator</h2>
+                </div>
+                <div class="card-body">
+                    <p class="description-text">Your Body Mass Index (BMI) is calculated using the height and weight you provided in the "Body Metrics" section.</p>
+                    <button id="calculate-bmi" class="btn primary">
+                        <i class="fas fa-calculator"></i> Calculate BMI
+                    </button>
+                    <div id="bmi-result" class="result-box"></div>
+                </div>
+            </section>
+
+            <section class="card" id="calorie-needs">
+                <div class="card-header">
+                    <i class="fas fa-fire"></i>
+                    <h2>Daily Calorie Needs</h2>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label for="activity-level"><i class="fas fa-running"></i> Activity Level</label>
+                        <select id="activity-level">
+                            <option value="1.2">Sedentary (little/no exercise)</option>
+                            <option value="1.375">Light activity (1-3 days/week)</option>
+                            <option value="1.55" selected>Moderate activity (3-5 days/week)</option>
+                            <option value="1.725">Very active (6-7 days/week)</option>
+                            <option value="1.9">Athlete (2x/day training)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="goal"><i class="fas fa-bullseye"></i> Goal</label>
+                        <select id="goal">
+                            <option value="maintain">Maintain weight</option>
+                            <option value="loss-slow">Lose 0.25kg/week</option>
+                            <option value="loss-fast">Lose 0.5kg/week</option>
+                            <option value="gain-slow">Gain 0.25kg/week</option>
+                            <option value="gain-fast">Gain 0.5kg/week</option>
+                        </select>
+                    </div>
+                    
+                    <button id="calculate-needs" class="btn primary">
+                        <i class="fas fa-calculator"></i> Calculate Needs
+                    </button>
+                    
+                    <div id="calorie-result" class="result-box"></div>
+                </div>
+            </section>
+
+            <section class="card full-width" id="nutrition-section">
+                <div class="card-header">
+                    <i class="fas fa-utensils"></i>
+                    <h2>Nutrition Tracker</h2>
+                </div>
+                <div class="card-body">
+                    <div class="grid-2-col">
+                        <div class="input-group">
+                            <label for="food-search"><i class="fas fa-search"></i> Search Food</label>
+                            <div class="search-container">
+                                <input type="text" id="food-search" placeholder="Type food name...">
+                                <ul id="food-suggestions"></ul>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="serving"><i class="fas fa-weight"></i> Serving (grams)</label>
+                            <input type="number" id="serving" placeholder="100" min="1" step="1">
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="calculate-nutrition" class="btn secondary">
+                            <i class="fas fa-calculator"></i> Calculate Nutrition
+                        </button>
+                        <button id="add-to-log" class="btn primary">
+                            <i class="fas fa-plus"></i> Add to Log
+                        </button>
+                    </div>
+                    
+                    <div id="nutrition-result" class="result-box"></div>
+                </div>
+            </section>
+
+            <section class="card full-width" id="log-section">
+                <div class="card-header">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h2>Daily Nutrition Log</h2>
+                </div>
+                <div class="card-body">
+                    <div class="macros-display">
+                        <div class="macro-box calories">
+                             <span>Calories</span>
+                            <strong id="total-calories">0</strong>
+                            <small>/ <span id="calorie-goal">2500</span> kcal</small>
+                        </div>
+                        <div class="macro-box protein">
+                             <span>Protein</span>
+                            <strong id="total-protein">0</strong>
+                            <small>grams</small>
+                        </div>
+                        <div class="macro-box carbs">
+                            <span>Carbs</span>
+                            <strong id="total-carbs">0</strong>
+                            <small>grams</small>
+                        </div>
+                        <div class="macro-box fat">
+                            <span>Fat</span>
+                            <strong id="total-fat">0</strong>
+                            <small>grams</small>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table id="daily-log-table">
+                            <thead>
+                                <tr>
+                                    <th>Food</th>
+                                    <th>Serving</th>
+                                    <th>Calories</th>
+                                    <th>Protein</th>
+                                    <th>Carbs</th>
+                                    <th>Fat</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="view-weekly" class="btn secondary">
+                            <i class="fas fa-calendar-week"></i> Weekly Summary
+                        </button>
+                        <button id="clear-log" class="btn danger">
+                            <i class="fas fa-trash"></i> Clear Today's Log
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/bmi.js"></script>
+    <script src="js/calorie_needs.js"></script>
+    <script src="js/nutrition_log.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
